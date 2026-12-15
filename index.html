@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f6efe7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Allura&family=Noto+Serif+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Allura&family=Charmonman:wght@400;700&family=Noto+Serif+Thai:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="is-closed">
@@ -109,6 +109,41 @@
   <div class="divider reveal" aria-hidden="true"><i></i><span>❀</span><i></i></div>
 
   <section class="block">
+    <p class="kicker reveal">Contact</p>
+    <div class="contacts reveal">
+      <a class="contact" href="tel:+66651132213" aria-label="โทรหาเจ้าสาว Nadiyah 065-113-2213">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 4l1.2 4-2 1.6a12 12 0 0 0 6.2 6.2l1.6-2 4 1.2.5 2.5a2.5 2.5 0 0 1-2.6 3A15.5 15.5 0 0 1 3.500 6.100a2.500 2.500 0 0 1 3-2.600z"/></svg>
+        <span class="contact-role">เจ้าสาว</span>
+        <span class="contact-name">Nadiyah</span>
+        <span class="contact-tel">065-113-2213</span>
+      </a>
+      <a class="contact" href="tel:+66843202206" aria-label="โทรหาเจ้าบ่าว Ildaris 084-320-2206">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 4l1.2 4-2 1.6a12 12 0 0 0 6.2 6.2l1.6-2 4 1.2.5 2.5a2.5 2.5 0 0 1-2.6 3A15.5 15.5 0 0 1 3.500 6.100a2.500 2.500 0 0 1 3-2.600z"/></svg>
+        <span class="contact-role">เจ้าบ่าว</span>
+        <span class="contact-name">Ildaris</span>
+        <span class="contact-tel">084-320-2206</span>
+      </a>
+    </div>
+    <p class="track-hint reveal">แตะเพื่อโทรสอบถาม</p>
+  </section>
+
+  <div class="divider reveal" aria-hidden="true"><i></i><span>❀</span><i></i></div>
+
+  <section class="block">
+    <p class="kicker reveal">Our nasheed</p>
+    <button class="turntable reveal" id="turntable" aria-label="เล่นอนาชีด / Play nasheed" aria-pressed="false">
+      <span class="disc"><span class="disc-label"><i class="disc-logo"></i></span></span>
+      <span class="disc-shine"></span>
+      <span class="arm"><i></i></span>
+      <span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i></span>
+    </button>
+    <p class="track reveal">Ala jabbini sa'adati wa afkari</p>
+    <p class="track-hint reveal" id="trackHint">แตะแผ่นเสียงเพื่อเล่น</p>
+  </section>
+
+  <div class="divider reveal" aria-hidden="true"><i></i><span>❀</span><i></i></div>
+
+  <section class="block">
     <p class="kicker reveal">Theme colours</p>
     <ul class="palette reveal">
       <li style="--c:#6e4c3b"><span></span>Cocoa</li>
@@ -116,6 +151,55 @@
       <li style="--c:#e8b9b5"><span></span>Blush</li>
       <li style="--c:#a9b8a0"><span></span>Sage</li>
     </ul>
+  </section>
+
+  <div class="divider reveal" id="wishesDivider" hidden aria-hidden="true"><i></i><span>❀</span><i></i></div>
+
+  <section class="block wishes" id="wishes" hidden>
+    <p class="kicker reveal">Send your wishes</p>
+    <h3 class="wish-title reveal">ส่งคำอวยพรถึงบ่าวสาว</h3>
+    <div class="mode reveal" role="radiogroup" aria-label="เลือกแบบคำอวยพร">
+      <button type="button" role="radio" aria-checked="true" data-mode="short"><b>คำสั้น ๆ</b><small>ขึ้นจอให้ทุกคนเห็น</small></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="long"><b>จดหมายยาว</b><small>ถึงเจ้าสาวคนเดียว</small></button>
+    </div>
+    <form class="letter-form" id="letterForm" novalidate hidden>
+      <div class="letter">
+        <label for="letterText">ถึง Nadiyah</label>
+        <textarea id="letterText" maxlength="2000" rows="9" placeholder="เขียนได้เต็มที่เลย…"></textarea>
+        <div class="letter-from"><label for="letterName">จาก</label><input id="letterName" maxlength="40" autocomplete="name" placeholder="ชื่อของคุณ"></div>
+      </div>
+      <p class="letter-note"><span>ไม่ขึ้นหน้าจอรวม</span><span id="letterCount">0 / 2000</span></p>
+      <button class="btn letter-send" type="submit" id="letterSend"><svg class="plane" viewBox="0 0 64 64" aria-hidden="true"><path class="p1" d="M60 5 4 28l17 8z"/><path class="p2" d="M60 5 21 36l4 21z"/><path class="p3" d="M60 5 31 41l15 11z"/><path class="p4" d="M25 57l6-16 5 4z"/></svg><span>พับแล้วส่งเลย</span></button>
+      <p class="wish-msg" id="letterMsg" role="status"></p>
+    </form>
+    <div class="letter-done" id="letterDone" tabindex="-1" hidden>
+      <svg class="plane" viewBox="0 0 64 64" aria-hidden="true"><path class="p1" d="M60 5 4 28l17 8z"/><path class="p2" d="M60 5 21 36l4 21z"/><path class="p3" d="M60 5 31 41l15 11z"/><path class="p4" d="M25 57l6-16 5 4z"/></svg>
+      <p class="letter-done-title" id="letterDoneTitle"></p>
+      <p class="track-hint" id="letterDoneText"></p>
+      <button class="replay" type="button" id="letterAgain">เขียนอีกฉบับ</button>
+    </div>
+    <form class="wish-form reveal" id="wishForm" novalidate>
+      <div class="emoji-row" role="radiogroup" aria-label="เลือกรีแอคชัน">
+        <button type="button" class="emoji" data-emoji="🤍" role="radio" aria-checked="false" aria-label="รัก">🤍</button>
+        <button type="button" class="emoji" data-emoji="🤲" role="radio" aria-checked="false" aria-label="ขอดุอาอ์">🤲</button>
+        <button type="button" class="emoji" data-emoji="🌸" role="radio" aria-checked="false" aria-label="ดอกไม้">🌸</button>
+        <button type="button" class="emoji" data-emoji="🎉" role="radio" aria-checked="false" aria-label="ยินดีด้วย">🎉</button>
+        <button type="button" class="emoji" data-emoji="✨" role="radio" aria-checked="false" aria-label="ประกาย">✨</button>
+        <button type="button" class="emoji emoji-add" id="emojiAdd" aria-label="เลือกอีโมจิเอง">+</button>
+      </div>
+      <label class="wish-label" for="wishText">คำอวยพรสั้น ๆ (คำหรือวลี)</label>
+      <input class="wish-input" id="wishText" name="text" maxlength="40" autocomplete="off"
+             placeholder="เช่น บาร็อกัลลอฮ์, มีความสุขมาก ๆ">
+      <div class="wish-hints" aria-label="คำแนะนำ">
+        <button type="button" class="wish-chip">บาร็อกัลลอฮ์</button>
+        <button type="button" class="wish-chip">Barakallahu lakuma</button>
+        <button type="button" class="wish-chip">มีความสุขมาก ๆ</button>
+        <button type="button" class="wish-chip">ยินดีด้วยนะ</button>
+      </div>
+      <button class="btn" type="submit" id="wishSend">ส่งคำอวยพร</button>
+      <p class="wish-msg" id="wishMsg" role="status" aria-live="polite"></p>
+    </form>
+    <button class="replay" type="button" id="openWall">ดูคำอวยพรจากทุกคน</button>
   </section>
 
   <footer class="foot reveal">
@@ -127,12 +211,64 @@
 
 <div class="petals" id="petals" aria-hidden="true"></div>
 
+<!-- Letter folding into a paper plane -->
+<div class="fold-stage" id="foldStage" aria-hidden="true" hidden>
+  <div class="sheet" id="sheet">
+    <div class="pc base"><p></p></div>
+    <div class="side sl"><div class="pc"><p></p></div><div class="pc flap"></div></div>
+    <div class="side sr"><div class="pc"><p></p></div><div class="pc flap"></div></div>
+    <div class="pc inner il"></div><div class="pc inner ir"></div>
+    <div class="pc corner cl"><p></p></div><div class="pc corner cr"><p></p></div>
+  </div>
+  <div class="flyer" id="flyer"><svg class="plane" viewBox="0 0 64 64" aria-hidden="true"><path class="p1" d="M60 5 4 28l17 8z"/><path class="p2" d="M60 5 21 36l4 21z"/><path class="p3" d="M60 5 31 41l15 11z"/><path class="p4" d="M25 57l6-16 5 4z"/></svg></div>
+</div>
+
+<!-- Emoji picker, shared by the form and the wall -->
+<dialog class="picker" id="picker" aria-labelledby="pickerTitle">
+  <div class="picker-head">
+    <h3 id="pickerTitle">เลือกอีโมจิ</h3>
+    <button type="button" class="wall-nav" id="pickerClose" aria-label="ปิด">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="picker-grid" id="pickerGrid"></div>
+  <label class="wish-label" for="pickerInput">หรือใส่เองจากคีย์บอร์ดอีโมจิ</label>
+  <input class="wish-input" id="pickerInput" autocomplete="off" placeholder="แตะแล้วเลือกอีโมจิ">
+  <p class="wish-msg" id="pickerMsg" role="status"></p>
+</dialog>
+
 <!-- Background nasheed (YouTube, starts at 0:17) -->
 <div class="yt-holder" aria-hidden="true"><div id="ytPlayer"></div></div>
-<button class="music" id="music" aria-label="ปิดเสียงอนาชีด / Mute nasheed" aria-pressed="true">
-  <svg class="music-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-  <svg class="music-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>
+<button class="music" id="music" aria-label="เล่นอนาชีด / Play nasheed" aria-pressed="false">
+  <span class="disc"><span class="disc-label"><i class="disc-logo"></i></span></span>
+  <span class="disc-shine"></span>
 </button>
+
+<!-- ========== WISHES WALL (/#wall) ========== -->
+<section class="wall" id="wallView" aria-label="คำอวยพรจากทุกคน" hidden>
+  <header class="wall-head">
+    <button class="wall-nav" id="wallBack" type="button" aria-label="กลับไปหน้าการ์ด">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <div>
+      <h2 class="wall-names">Nadiyah <span>&amp;</span> Ildaris</h2>
+      <p class="wall-count" id="wallCount">กำลังโหลดคำอวยพร…</p>
+    </div>
+    <button class="wall-nav" id="wallFull" type="button" aria-label="เต็มหน้าจอ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </header>
+  <div class="cloud" id="cloud"><p class="empty" id="cloudEmpty" hidden>ยังไม่มีคำอวยพร เป็นคนแรกเลย 🤍</p></div>
+  <footer class="wall-foot">
+    <div class="wall-actions">
+      <button class="btn" id="wallWrite" type="button">เขียนคำอวยพร</button>
+      <button class="btn ghost" id="wallAdd" type="button">+ อีโมจิ</button>
+    </div>
+    <div class="tap-row" id="tapRow" aria-label="แตะเพื่อส่งกำลังใจ"></div>
+  </footer>
+  <p class="wall-hero" id="wallHero" aria-hidden="true"></p>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+</section>
 <script src="script.js"></script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>

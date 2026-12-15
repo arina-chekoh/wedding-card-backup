@@ -1,0 +1,7 @@
+.env
+.env.*
+data
+dev_server.py
+README.md
+__pycache__
+.DS_Store
