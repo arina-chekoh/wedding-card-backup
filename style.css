@@ -645,3 +645,11 @@ body.on-wall { overflow: hidden; }
 .contact:hover, .contact:focus-visible { border-color: #a65c66; }
 
 [hidden] { display: none !important; }
+
+/* shown only if the email takes a moment */
+.fold-status { grid-area: 1 / 1; translate: 0 120px; color: #fffdf8; font-size: 1.05rem; opacity: 0; transition: opacity .3s ease; }
+.waiting .fold-status { opacity: 1; transition-delay: .4s; }
+.fold-status i { font-style: normal; animation: dot 1.2s ease-in-out infinite; }
+.fold-status i:nth-child(2) { animation-delay: .2s; }
+.fold-status i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }

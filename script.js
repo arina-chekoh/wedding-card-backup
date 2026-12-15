@@ -300,10 +300,14 @@
     const sending = fetch('/api/letters', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text, name: letterName.value.trim(), cid }),
+      signal: AbortSignal.timeout?.(40000), // never leave the guest waiting forever
     }).then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json() })).catch(() => ({ ok: false }));
     try {
+      if (reduce) letterMsg.textContent = 'กำลังส่ง…';
       await foldLetter(text);
+      hoverPlane(); // email can take a few seconds, so keep it gliding meanwhile
       const res = await sending; // the plane only leaves once the letter is safely in
+      letterMsg.textContent = '';
       if (!res.ok) {
         letterMsg.textContent = res.status === 429 ? 'ส่งเร็วไปนิด รอสัก 10 วินาทีแล้วลองใหม่นะ' : 'ส่งไม่สำเร็จ จดหมายยังอยู่ครบ ลองใหม่อีกครั้งนะ';
         return;
@@ -318,6 +322,7 @@
       letterDone.scrollIntoView({ block: 'center' });
     } finally {
       foldStage.hidden = true;
+      foldStage.classList.remove('waiting');
       letterSend.disabled = false;
     }
   });
@@ -347,12 +352,26 @@
     ]);
   }
 
+  function hoverPlane() {
+    if (reduce) return;
+    foldStage.classList.add('waiting');
+    flyer.animate([
+      { transform: 'none' },
+      { transform: 'translate(14px, -20px) rotate(-5deg)' },
+      { transform: 'translate(0, -6px) rotate(2deg)' },
+      { transform: 'translate(-14px, -22px) rotate(5deg)' },
+      { transform: 'none' },
+    ].map((f) => ({ ...f, opacity: 1, easing: 'ease-in-out' })), { duration: 3600, iterations: Infinity });
+  }
+
   async function flyPlane() {
     if (reduce) return;
     const w = innerWidth, h = innerHeight;
+    const from = getComputedStyle(flyer).transform; // leave from wherever it is gliding
+    foldStage.classList.remove('waiting');
     burstPetals(14);
     await play(flyer, [
-      { transform: 'none', opacity: 1 },
+      { transform: from, opacity: 1 },
       { transform: 'translate(-34px, 30px) rotate(8deg) scale(1.02)', opacity: 1, offset: 0.2 }, // pulled back, then thrown
       { transform: `translate(${w * 0.16}px, ${h * -0.16}px) rotate(-6deg) scale(.8)`, opacity: 1, offset: 0.55 },
       { transform: `translate(${w * 0.5 + 160}px, ${h * -0.5 - 160}px) rotate(6deg) scale(.35)`, opacity: 1 },
