@@ -418,7 +418,9 @@
     floaters.appendChild(i);
   }
 
+  let lastTotal = 0;
   function receive(data, quiet) {
+    lastTotal = data.total;
     Object.entries(data.emojis).forEach(([e, n]) => {
       const fresh = loaded && !quiet ? Math.min(n - (seen[e] || 0), 8) : 0;
       for (let i = 0; i < fresh; i++) setTimeout(() => floatEmoji(e), i * 160);
@@ -514,7 +516,8 @@
       try {
         const r = await fetch(API, { cache: 'no-store' });
         if (!r.ok) throw 0;
-        receive(await r.json());
+        const data = await r.json();
+        if (data.total >= lastTotal) receive(data); // a shared copy can be 2 s behind your own wish
       } catch {
         $('#wallCount').textContent = 'เชื่อมต่อไม่ได้ กำลังลองใหม่…';
       }

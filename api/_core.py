@@ -120,11 +120,11 @@ def add_reaction(text, emoji, taps):
 
 
 # ---------- Small HTTP helpers for the Vercel handlers ----------
-def reply(h, code, obj):
+def reply(h, code, obj, cache="no-store"):
     body = json.dumps(obj, ensure_ascii=False).encode()
     h.send_response(code)
     h.send_header("Content-Type", "application/json; charset=utf-8")
-    h.send_header("Cache-Control", "no-store")
+    h.send_header("Cache-Control", cache)
     h.send_header("Content-Length", str(len(body)))
     h.end_headers()
     h.wfile.write(body)

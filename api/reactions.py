@@ -10,7 +10,8 @@ class handler(BaseHTTPRequestHandler):
         if not core.store_ready():
             return core.reply(self, 503, {"error": "no store"})
         try:
-            core.reply(self, 200, core.read_wall())
+            # Vercel answers everyone from one copy for 2 s, so a full room stays within the store's quota
+            core.reply(self, 200, core.read_wall(), "public, max-age=0, s-maxage=2")
         except OSError as err:
             print("wall read failed:", type(err).__name__)
             core.reply(self, 502, {"error": "store"})
