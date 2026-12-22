@@ -123,9 +123,9 @@
   }
   tick();
 
-  // ---------- Nasheed (YouTube, from 0:17) ----------
-  const VIDEO_ID = 'c30JD23wAsw';
-  const START_AT = 17;
+  // ---------- Song (YouTube: Tulus - Teh Hijau, vocals only) ----------
+  const VIDEO_ID = 'tLCTA0MPfaQ';
+  const START_AT = 0;
   const musicBtn = $('#music');
   let player, ready = false, wantPlay = false, playing = false;
 
@@ -149,7 +149,7 @@
     playing = on;
     [musicBtn, turntable].forEach((b) => {
       b.setAttribute('aria-pressed', String(on));
-      b.setAttribute('aria-label', on ? 'หยุดอนาชีด / Pause nasheed' : 'เล่นอนาชีด / Play nasheed');
+      b.setAttribute('aria-label', on ? 'หยุดเพลง / Pause music' : 'เล่นเพลง / Play music');
     });
     $('#trackHint').textContent = on ? 'กำลังเล่น แตะเพื่อหยุด' : 'แตะแผ่นเสียงเพื่อเล่น';
   }
@@ -378,7 +378,7 @@
     ], 1500, 'cubic-bezier(.5,0,.5,1)');
   }
 
-  // ---------- Wishes wall (its own view at /#wall, so the nasheed keeps playing) ----------
+  // ---------- Wishes wall (its own view at /#wall, so the song keeps playing) ----------
   const wall = $('#wallView');
   const cloud = $('#cloud');
   const floaters = $('#floaters');

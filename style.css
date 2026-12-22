@@ -395,7 +395,7 @@ body.is-open .details { display: block; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- NASHEED ---------- */
+/* ---------- SONG ---------- */
 .yt-holder { position: fixed; left: -9999px; top: 0; width: 200px; height: 113px; overflow: hidden; pointer-events: none; }
 .music {
   position: fixed; right: 18px; bottom: 18px; z-index: 70;
