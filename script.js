@@ -125,7 +125,7 @@
 
   // ---------- Song (YouTube: Tulus - Teh Hijau, vocals only) ----------
   const VIDEO_ID = 'tLCTA0MPfaQ';
-  const START_AT = 0;
+  const START_AT = 4; // skip the quiet intro
   const musicBtn = $('#music');
   let player, ready = false, wantPlay = false, playing = false;
 
